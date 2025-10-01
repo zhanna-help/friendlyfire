@@ -3,8 +3,11 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Bet;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+use Database\Factories\EventFactory;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,7 +20,11 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'test' . Str::random(5) . '@example.com',
         ]);
+        EventFactory::new()
+            ->count(5)
+            ->has(Bet::factory()->count(3))
+            ->create();
     }
 }

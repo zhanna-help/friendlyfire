@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->string('option_a');
+            $table->string('option_b');
+            $table->string('option_c')->nullable();
+            $table->foreignId('creator_id')->constrained('users');
+            $table->enum('status', ['open', 'closed', 'resolved'])->default('open');
+            $table->string('winner')->nullable();
+            $table->timestamp('deadline');
             $table->timestamps();
         });
     }

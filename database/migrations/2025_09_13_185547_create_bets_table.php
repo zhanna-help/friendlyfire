@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('bets', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained();
+            $table->foreignId('event_id')->constrained();
+            $table->enum('option', ['A', 'B', 'C']);
+            $table->integer('amount');
             $table->timestamps();
         });
     }
