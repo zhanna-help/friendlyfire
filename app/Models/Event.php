@@ -19,5 +19,8 @@ class Event extends Model
     {
         return $this->hasMany(Bet::class);
     }
+    protected $fillable = [
+    'title', 'option_a', 'option_b', 'option_c', 'creator_id', 'deadline',
+];
     //
 }
