@@ -6,5 +6,33 @@ use Illuminate\Http\Request;
 
 class BetController extends Controller
 {
+    public function store(Request $request)
+{
+    $request->validate([
+        'event_id' => 'required|exists:events,id',
+        'option' => 'required|in:A,B,C',
+        'amount' => 'required|integer|min:1',
+    ]);
+
+    $user = auth()->user();
+
+    if ($user->coins < $request->amount) {
+        return back()->with('error', 'Not enough coins');
+    }
+
+    // Списываем монеты
+    $user->coins -= $request->amount;
+    $user->save();
+
+    // Сохраняем ставку
+    Bet::create([
+        'user_id' => $user->id,
+        'event_id' => $request->event_id,
+        'option' => $request->option,
+        'amount' => $request->amount,
+    ]);
+
+    return back()->with('success', 'Bet placed!');
+}
     //
 }

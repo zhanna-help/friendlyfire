@@ -1,20 +1,42 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Events List</title>
-</head>
-<body>
-    <h1>List of events</h1>
+@extends('layouts.app')
+
+@section('content')
+    <h1>List of Events</h1>
 
     @if (count($events) > 0)
         <ul>
             @foreach ($events as $event)
-                <li>{{ $event->title }}</li>
+                <li style="margin-bottom: 30px;">
+                    <strong>{{ $event->title }}</strong><br>
+                    <small>{{ $event->description }}</small><br>
+                    <small>Stream: <a href="{{ $event->stream_url }}" target="_blank">{{ $event->stream_url }}</a></small><br>
+                    <small>Deadline: {{ $event->deadline }}</small><br>
+
+                    {{-- Bet form --}}
+                    <form action="{{ route('bets.store') }}" method="POST" style="margin-top: 10px;">
+                        @csrf
+                        <input type="hidden" name="event_id" value="{{ $event->id }}">
+
+                        <label>
+                            Choose option:
+                            <select name="option" required>
+                                <option value="A">{{ $event->option_a }}</option>
+                                <option value="B">{{ $event->option_b }}</option>
+                                <option value="C">{{ $event->option_c }}</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Amount:
+                            <input type="number" name="amount" min="1" required>
+                        </label>
+
+                        <button type="submit">Place bet</button>
+                    </form>
+                </li>
             @endforeach
         </ul>
     @else
-        <p>No events yet</p>
+        <p>No events yet.</p>
     @endif
-
-</body>
-</html>
+@endsection
