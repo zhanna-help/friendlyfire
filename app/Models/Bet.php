@@ -10,6 +10,13 @@ class Bet extends Model
 {
     use HasFactory;
 
+        protected $fillable = [
+        'user_id',
+        'event_id',
+        'option',
+        'amount',
+    ];
+
     protected static function newFactory()
     {
         return BetFactory::new();

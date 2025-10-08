@@ -50,4 +50,11 @@ class User extends Authenticatable
     {
     return $this->hasMany(Bet::class);
     }
+    
+    protected static function booted()
+    {
+    static::creating(function ($user) {
+        $user->coins = $user->coins ?? 50;
+    });
+    }
 }

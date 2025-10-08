@@ -28,7 +28,7 @@
 
                         <label>
                             Amount:
-                            <input type="number" name="amount" min="1" required>
+                            <input type="number" name="amount" min="1" required value="{{ old('amount') }}">
                         </label>
 
                         <button type="submit">Place bet</button>
