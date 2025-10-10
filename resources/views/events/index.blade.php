@@ -22,13 +22,17 @@
     @if (count($events) > 0)
         <ul>
             @foreach ($events as $event)
+            
                 <li style="margin-bottom: 30px;">
                     <strong>{{ $event->title }}</strong><br>
                     <small>{{ $event->description }}</small><br>
                     <small>Stream: <a href="{{ $event->stream_url }}" target="_blank">{{ $event->stream_url }}</a></small><br>
                     <small>Deadline: {{ $event->deadline }}</small><br>
 
-                    
+                    <a href="{{ route('events.show', $event->id) }}">
+                     <button>Go to Event Page</button>
+                    </a>
+
                     <form action="{{ route('bets.store') }}" method="POST" style="margin-top: 10px;">
                         @csrf
                         <input type="hidden" name="event_id" value="{{ $event->id }}">
@@ -54,5 +58,6 @@
         </ul>
     @else
         <p>No events yet.</p>
+        <a href="{{ route('events.show', $event->id) }}">View</a>
     @endif
 @endsection

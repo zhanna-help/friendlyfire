@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Event;
+use App\Models\Bet;
 
 class EventController extends Controller
 {
@@ -18,6 +19,15 @@ class EventController extends Controller
         return view('events.create');
     }
 
+    public function show($id)
+    {
+        $event = Event::findOrFail($id);
+        $bets = Bet::where('event_id', $event->id)->with('user')->get();
+        $volume = $bets->sum('amount');
+
+        return view('events.show', compact('event', 'bets', 'volume'));
+    }
+    
     public function store(Request $request)
     {
         $validated = $request->validate([
