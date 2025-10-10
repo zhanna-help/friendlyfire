@@ -4,13 +4,24 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\BetController;
+use App\Models\Event;
+use App\Models\Bet;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $user = auth()->user();
+
+    $createdEvents = Event::where('creator_id', $user->id)->get();
+    $bets = Bet::where('user_id', $user->id)->with('event')->get();
+    
+    return view('dashboard', [
+        'user' => $user,
+        'createdEvents' => $createdEvents,
+        'bets' => $bets,
+]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

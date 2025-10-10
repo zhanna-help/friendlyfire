@@ -20,7 +20,7 @@ class EventController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
              'title' => 'required|string|max:255',
              'description' => 'nullable|string',
              'stream_url' => 'nullable|url',
@@ -32,15 +32,16 @@ class EventController extends Controller
         ]);
 
         Event::create([
-             'title' => $request->title,
-             'description' => $request->description,
-             'stream_url' => $request->stream_url,
-             'option_a' => $request->option_a,
-             'option_b' => $request->option_b,
-             'option_c' => $request->option_c,
-             'deadline' => $request->deadline,
-             'creator_id' => auth()->id(), // динамически привязываем пользователя
+             'title' => $validated['title'],
+             'description' => $validated['description'] ?? null,
+             'stream_url' => $validated['stream_url'] ?? null,
+             'option_a' => $validated['option_a'],
+             'option_b' => $validated['option_b'],
+             'option_c' => $validated['option_c'],
+             'deadline' => $validated['deadline'],
+             'creator_id' => auth()->id(),
              'status' => 'open',
+             'volume' => 0,     
         ]);
 
         return redirect()->route('events.index')->with('success', 'Event created successfully!');

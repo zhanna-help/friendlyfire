@@ -7,21 +7,20 @@
 
     <hr>
 
-    <h2>🎉 Your Created Events</h2>
+<h2 class="text-xl font-bold mt-6 mb-2">🎉 Your Created Events</h2>
 
-    @if(Auth::user()->events && Auth::user()->events->count())
-        <ul>
-            @foreach(Auth::user()->events as $event)
-                <li>
-                    <strong>{{ $event->title }}</strong><br>
-                    <small>{{ $event->description }}</small><br>
-                    <small>Deadline: {{ $event->deadline }}</small>
-                </li>
-            @endforeach
-        </ul>
-    @else
-        <p>No events yet. Your created events will appear here.</p>
-    @endif
+@if ($createdEvents->count() > 0)
+    <ul class="list-disc ml-5">
+        @foreach ($createdEvents as $event)
+            <li>
+                <strong>{{ $event->title }}</strong><br>
+                Deadline: {{ $event->deadline }}
+            </li>
+        @endforeach
+    </ul>
+@else
+    <p>No events yet. Your created events will appear here.</p>
+@endif
 
     <hr>
 
