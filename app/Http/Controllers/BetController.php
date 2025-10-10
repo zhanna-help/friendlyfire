@@ -34,6 +34,10 @@ class BetController extends Controller
         'amount' => $request->amount,
     ]);
 
+    $event = \App\Models\Event::find($request->event_id);
+    $event->volume += $request->amount;
+    $event->save();
+
     return back()->with('success', 'Your bet has been placed!');
 }
     //
