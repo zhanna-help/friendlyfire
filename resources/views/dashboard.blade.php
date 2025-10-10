@@ -7,7 +7,7 @@
 
     <hr>
 
-<h2 class="text-xl font-bold mt-6 mb-2">🎉 Your Created Events</h2>
+<h2 class="text-xl font-bold mt-6 mb-2">Your Created Events</h2>
 
 @if ($createdEvents->count() > 0)
     <ul class="list-disc ml-5">
