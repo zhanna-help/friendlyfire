@@ -35,5 +35,6 @@ Route::get('/events/create', [EventController::class, 'create'])->middleware('au
 Route::post('/events', [EventController::class, 'store'])->middleware('auth')->name('events.store');
 Route::post('/bets', [BetController::class, 'store'])->name('bets.store')->middleware('auth');
 Route::get('/events/{id}', [EventController::class, 'show'])->name('events.show');
+Route::patch('/events/{id}/resolve', [EventController::class, 'resolve'])->name('events.resolve')->middleware('auth');
 
 require __DIR__.'/auth.php';

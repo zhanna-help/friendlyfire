@@ -78,4 +78,43 @@ class EventController extends Controller
 
         return redirect()->route('events.index')->with('success', 'Event created successfully!');
     }
+
+    public function resolve(Request $request, $id)
+    {
+        $event = Event::findOrFail($id);
+
+    // Только создатель может закрыть
+    if ($event->creator_id !== auth()->id()) {
+        abort(403);
+    }
+
+    $request->validate([
+        'winner' => 'required|in:A,B,C'
+    ]);
+
+    $event->winner = $request->winner;
+    $event->status = 'resolved';
+    $event->save();
+
+    // Получаем все ставки на это событие
+    $bets = Bet::where('event_id', $event->id)->get();
+
+    $totalVolume = $event->volume;
+
+    // Ставки только на победивший вариант
+    $winningBets = $bets->where('option', $request->winner);
+    $totalWinning = $winningBets->sum('amount');
+
+    // Распределяем монеты
+    foreach ($winningBets as $bet) {
+        $share = $bet->amount / $totalWinning;
+        $winAmount = round($share * $totalVolume);
+
+        $user = $bet->user;
+        $user->coins += $winAmount;
+        $user->save();
+    }
+
+    return redirect()->route('events.show', $event->id)->with('success', 'Winnings distributed!');
+    }
 }

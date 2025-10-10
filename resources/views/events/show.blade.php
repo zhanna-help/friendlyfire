@@ -52,4 +52,32 @@
     @else
         <p><a href="{{ route('login') }}">Login</a> to place a bet.</p>
     @endauth
+
+    @auth
+        @if (auth()->id() === $event->creator_id && $event->status === 'open')
+            <form action="{{ route('events.resolve', $event->id) }}" method="POST">
+                @csrf
+                @method('PATCH')
+
+                <label>Choose winner:</label>
+                <select name="winner" required>
+                <option value="A">{{ $event->option_a }}</option>
+                <option value="B">{{ $event->option_b }}</option>
+                <option value="C">{{ $event->option_c }}</option>
+                </select>
+
+                <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded mt-2">
+                Close and Distribute Winnings
+                </button>
+            </form>
+        @endif
+    @endauth
+
+    @if ($event->status === 'resolved')
+    <div class="mt-4 p-4 bg-green-100">
+        <strong>Winner:</strong> Option {{ $event->winner }} —
+        {{ $event->{'option_' . strtolower($event->winner)} }}
+    </div>
+    @endif
+    
 @endsection
