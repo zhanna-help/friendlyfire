@@ -3,6 +3,22 @@
 @section('content')
     <h1>List of Events</h1>
 
+    @if (session('success'))
+        <div style="color: green; margin-top: 10px;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div style="color: red; margin-top: 10px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     @if (count($events) > 0)
         <ul>
             @foreach ($events as $event)
@@ -12,7 +28,7 @@
                     <small>Stream: <a href="{{ $event->stream_url }}" target="_blank">{{ $event->stream_url }}</a></small><br>
                     <small>Deadline: {{ $event->deadline }}</small><br>
 
-                    {{-- Bet form --}}
+                    
                     <form action="{{ route('bets.store') }}" method="POST" style="margin-top: 10px;">
                         @csrf
                         <input type="hidden" name="event_id" value="{{ $event->id }}">

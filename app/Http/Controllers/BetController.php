@@ -34,7 +34,7 @@ class BetController extends Controller
         'amount' => $request->amount,
     ]);
 
-    return back()->with('success', 'Bet placed!');
+    return back()->with('success', 'Your bet has been placed!');
 }
     //
 }
