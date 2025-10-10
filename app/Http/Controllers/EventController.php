@@ -8,9 +8,26 @@ use App\Models\Bet;
 
 class EventController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $events = Event::all();
+        $query = Event::query();
+
+        if ($request->filled('search')) {
+        $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('sort')) {
+            if ($request->sort === 'popular') {
+                $query->orderByDesc('volume');
+            } elseif ($request->sort === 'newest') {
+                $query->orderByDesc('created_at');
+            } elseif ($request->sort === 'oldest') {
+                $query->orderBy('created_at');
+            }
+        }
+
+        $events = $query->get();
+
         return view('events.index', compact('events'));
     }
 
@@ -33,6 +50,7 @@ class EventController extends Controller
         $validated = $request->validate([
              'title' => 'required|string|max:255',
              'description' => 'nullable|string',
+             'location' => 'required|string|max:255',
              'stream_url' => 'nullable|url',
              'date' => 'required|date',
              'option_a' => 'required|string',
@@ -40,6 +58,10 @@ class EventController extends Controller
              'option_c' => 'nullable|string',
              'deadline' => 'required|date',
         ]);
+        $validated['creator_id'] = auth()->id();
+        $validated['volume'] = 0;
+
+        Event::create($validated);
 
         Event::create([
              'title' => $validated['title'],

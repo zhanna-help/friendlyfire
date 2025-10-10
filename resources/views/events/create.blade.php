@@ -19,6 +19,10 @@
             <textarea name="description" id="description" rows="4" class="w-full border border-gray-300 rounded p-2"></textarea>
         </div>
 
+        <!-- Location -->
+        <label for="location">Location:</label>
+        <input type="text" name="location" id="location" required>
+
         <!-- Stream URL -->
         <div class="mb-4">
             <label for="stream_url" class="block text-sm font-medium">Stream URL</label>

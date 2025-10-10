@@ -21,6 +21,25 @@
 
     @if (count($events) > 0)
         <ul>
+            {{-- Search + Sort --}}
+<form method="GET" action="{{ route('events.index') }}" class="mb-6 flex items-center gap-4">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search events..."
+        value="{{ request('search') }}"
+        class="border rounded px-3 py-1"
+    >
+
+    <select name="sort" class="border rounded px-3 py-1">
+        <option value="">Sort by</option>
+        <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest</option>
+        <option value="oldest" {{ request('sort') == 'oldest' ? 'selected' : '' }}>Oldest</option>
+        <option value="popular" {{ request('sort') == 'popular' ? 'selected' : '' }}>Most Popular</option>
+    </select>
+
+    <button type="submit" class="bg-blue-500 text-white px-4 py-1 rounded">Apply</button>
+</form>
             @foreach ($events as $event)
             
                 <li style="margin-bottom: 30px;">
@@ -58,6 +77,7 @@
         </ul>
     @else
         <p>No events yet.</p>
+        <p><strong>Location:</strong> {{ $event->location }}</p>
         <a href="{{ route('events.show', $event->id) }}">View</a>
     @endif
 @endsection

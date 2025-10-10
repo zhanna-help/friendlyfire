@@ -6,6 +6,7 @@
     <p>{{ $event->description }}</p>
     <p><strong>Deadline:</strong> {{ $event->deadline }}</p>
     <p><strong>Stream:</strong> <a href="{{ $event->stream_url }}" target="_blank">{{ $event->stream_url }}</a></p>
+    <p><strong>Location:</strong> {{ $event->location }}</p>
 
     <hr>
 
