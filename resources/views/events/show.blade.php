@@ -27,57 +27,67 @@
 
     <hr>
 
+    {{-- Форма: Сделать ставку (только если пользователь залогинен и статус open) --}}
     @auth
-        <h3>Place a Bet:</h3>
-        <form action="{{ route('bets.store') }}" method="POST">
-            @csrf
-            <input type="hidden" name="event_id" value="{{ $event->id }}">
+        @if ($event->status === 'open')
+            <h3>Place a Bet:</h3>
+            <form action="{{ route('bets.store') }}" method="POST">
+                @csrf
+                <input type="hidden" name="event_id" value="{{ $event->id }}">
 
-            <label>
-                Choose option:
-                <select name="option" required>
-                    <option value="A">{{ $event->option_a }}</option>
-                    <option value="B">{{ $event->option_b }}</option>
-                    <option value="C">{{ $event->option_c }}</option>
-                </select>
-            </label>
+                <label>
+                    Choose option:
+                    <select name="option" required>
+                        <option value="A">{{ $event->option_a }}</option>
+                        <option value="B">{{ $event->option_b }}</option>
+                        @if ($event->option_c)
+                            <option value="C">{{ $event->option_c }}</option>
+                        @endif
+                    </select>
+                </label>
 
-            <label>
-                Amount:
-                <input type="number" name="amount" min="1" required>
-            </label>
+                <label>
+                    Amount:
+                    <input type="number" name="amount" min="1" required>
+                </label>
 
-            <button type="submit">Place Bet</button>
-        </form>
-    @else
-        <p><a href="{{ route('login') }}">Login</a> to place a bet.</p>
+                <button type="submit">Place Bet</button>
+            </form>
+        @endif
     @endauth
 
+    {{-- Форма: Подтвердить победителя (только для создателя события и если статус open) --}}
     @auth
         @if (auth()->id() === $event->creator_id && $event->status === 'open')
+            <h3>Confirm Winner:</h3>
             <form action="{{ route('events.resolve', $event->id) }}" method="POST">
                 @csrf
                 @method('PATCH')
 
-                <label>Choose winner:</label>
-                <select name="winner" required>
-                <option value="A">{{ $event->option_a }}</option>
-                <option value="B">{{ $event->option_b }}</option>
-                <option value="C">{{ $event->option_c }}</option>
-                </select>
+                <label>
+                    Select winner:
+                    <select name="winner" required>
+                        <option value="A">{{ $event->option_a }}</option>
+                        <option value="B">{{ $event->option_b }}</option>
+                        @if ($event->option_c)
+                            <option value="C">{{ $event->option_c }}</option>
+                        @endif
+                    </select>
+                </label>
 
                 <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded mt-2">
-                Close and Distribute Winnings
+                    Close and Distribute Winnings
                 </button>
             </form>
         @endif
     @endauth
 
+    {{-- Отображение победителя, если событие завершено --}}
     @if ($event->status === 'resolved')
-    <div class="mt-4 p-4 bg-green-100">
-        <strong>Winner:</strong> Option {{ $event->winner }} —
-        {{ $event->{'option_' . strtolower($event->winner)} }}
-    </div>
+        <div class="mt-4 p-4 bg-green-100">
+            <strong>Winner:</strong> Option {{ $event->winner }} —
+            {{ $event->{'option_' . strtolower($event->winner)} }}
+        </div>
     @endif
     
 @endsection

@@ -61,7 +61,7 @@ class EventController extends Controller
         $validated['creator_id'] = auth()->id();
         $validated['volume'] = 0;
 
-        Event::create($validated);
+        
 
         Event::create([
              'title' => $validated['title'],
@@ -99,7 +99,7 @@ class EventController extends Controller
     // Получаем все ставки на это событие
     $bets = Bet::where('event_id', $event->id)->get();
 
-    $totalVolume = $event->volume;
+    $totalVolume = $bets->sum('amount');
 
     // Ставки только на победивший вариант
     $winningBets = $bets->where('option', $request->winner);
@@ -108,7 +108,7 @@ class EventController extends Controller
     // Распределяем монеты
     foreach ($winningBets as $bet) {
         $share = $bet->amount / $totalWinning;
-        $winAmount = round($share * $totalVolume);
+        $winAmount = round($share * $totalVolume * 1.1);
 
         $user = $bet->user;
         $user->coins += $winAmount;
