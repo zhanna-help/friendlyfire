@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Bet;
+use Illuminate\Support\Facades\Hash;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -19,9 +20,12 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test' . Str::random(5) . '@example.com',
+        'name' => 'Admin',
+        'email' => 'admin@admin.com',
+        'password' => Hash::make('password'),
+        'coins' => 50,
         ]);
+
         EventFactory::new()
             ->count(5)
             ->has(Bet::factory()->count(3))
